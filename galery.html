@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="css/icon.png">
+  <style>
+    
+    .gallery-container {
+      max-width: 800px;
+      margin: 40px auto;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gallery-slide {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      transition: 0.5s;
+    }
+
+    .gallery-slide.active {
+      display: flex;
+    }
+
+    .gallery-slide p {
+      font-size: 1rem;
+      margin-bottom: 15px;
+      padding: 0 20px;
+    }
+
+    .gallery-slide img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .prev, .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      width: auto;
+      padding: 12px;
+      margin-top: -22px;
+      color: #fff;
+      font-weight: bold;
+      font-size: 24px;
+      background: rgba(0,0,0,0.5);
+      border-radius: 50%;
+      user-select: none;
+      transition: 0.3s;
+    }
+
+    .prev:hover, .next:hover {
+      background: rgba(0,0,0,0.8);
+    }
+
+    .prev { left: 10px; }
+    .next { right: 10px; }
+
+    @media screen and (max-width: 600px) {
+      .gallery-slide p {
+        font-size: 0.9rem;
+      }
+      .prev, .next {
+        font-size: 18px;
+        padding: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <a href="#" class="logo">Snowford</a>
+    <nav class="menu">
+      <a href="index.html">Home</a>
+      <a href="story.html">Story</a>
+      <a href="galery.html" id="selected">Gallery</a>
+      <a href="getgame.html">Get Game</a>
+      <a href="news.html">News</a>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <div class="gallery-container">
+      
+      <div class="gallery-slide active">
+        <p>The City Hall</p>
+        <p>Snowford’s oldest building is a proud representation of the rich history of the town.</p>
+        <img src="css/gal2.png">
+      </div>
+
+      <div class="gallery-slide">
+        <p>Lone Soul Forest</p>
+        <p>Rumour has it, strange disappearances take place in the dense forest.</p>
+        <img src="css/gal1.png">
+      </div>
+
+      <div class="gallery-slide">
+        <p>Icy Meals</p>
+        <p>A pricey but authentic restaurant in the town centre.</p>
+        <img src="css/gal3.png">
+      </div>
+
+      <a class="prev">&#10094;</a>
+      <a class="next">&#10095;</a>
+    </div>
+  </main>
+
+  <script>
+    let slideIndex = 0;
+    const slides = document.querySelectorAll(".gallery-slide");
+    const prev = document.querySelector(".prev");
+    const next = document.querySelector(".next");
+
+    function showSlide(n) {
+      slides.forEach((slide, i) => {
+        slide.classList.remove("active");
+      });
+      slideIndex = (n + slides.length) % slides.length;
+      slides[slideIndex].classList.add("active");
+    }
+
+    prev.addEventListener("click", () => {
+      showSlide(slideIndex - 1);
+    });
+
+    next.addEventListener("click", () => {
+      showSlide(slideIndex + 1);
+    });
+  </script>
+</body>
+</html>

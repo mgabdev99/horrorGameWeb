@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Get Game</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="css/icon.png">
+</head>
+<body>
+
+  <header class="header">
+    <a href="#" class="logo">Snowford</a>
+    <nav class="menu">
+      <a href="index.html">Home</a>
+      <a href="story.html">Story</a>
+      <a href="galery.html">Gallery</a>
+      <a href="getgame.html" id="selected">Get Game</a>
+      <a href="news.html">News</a>
+    </nav>
+  </header>
+
+  <main class="main-content">
+
+    <section class="section">
+
+        <script src="scripts/script.js"></script>
+
+      <div class="text">
+        <h2>Get the game for free</h2>
+        <p>
+          Snowford will be available for free on the
+          <strong>Google Play Store</strong>,
+          <strong>Amazon Appstore</strong> and
+          <strong>Apple App Store</strong>.
+        </p>
+
+        <h2>Development progress</h2>
+        <p>
+          Snowford is actively in development.
+          Each section below represents a different part of the game.
+        </p>
+      </div>
+
+      <div class="text">
+
+        <h3>Programming</h3>
+        <div class="progress-container">
+          <div class="progress-bar" id="progressBar">82%</div>
+        </div>
+
+        <h3>Story</h3>
+        <div class="progress-container">
+          <div class="progress-bar" id="progressBar2">100%</div>
+        </div>
+
+        <h3>Media</h3>
+        <div class="progress-container">
+          <div class="progress-bar" id="progressBar3">77%</div>
+        </div>
+
+        <h3>Testing</h3>
+        <div class="progress-container">
+          <div class="progress-bar" id="progressBar4">50%</div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ===== SOCIAL ICONS ===== -->
+    <div class="icons">
+      <a href="https://www.facebook.com/profile.php?id=61553367522094">
+        <i class='bx bxl-facebook-circle'></i>
+      </a>
+      <a href="https://www.reddit.com/r/Snowford/">
+        <i class='bx bxl-reddit'></i>
+      </a>
+    </div>
+
+  </main>
+
+  <script>
+    const percent = 82;
+    const bar = document.getElementById("progressBar");
+    bar.style.width = percent + "%";
+    bar.textContent = percent + "%";
+
+    const percent2 = 100;
+    const bar2 = document.getElementById("progressBar2");
+    bar2.style.width = percent2 + "%";
+    bar2.textContent = percent2 + "%";
+
+    const percent3 = 77;
+    const bar3 = document.getElementById("progressBar3");
+    bar3.style.width = percent3 + "%";
+    bar3.textContent = percent3 + "%";
+
+    const percent4 = 50;
+    const bar4 = document.getElementById("progressBar4");
+    bar4.style.width = percent4 + "%";
+    bar4.textContent = percent4 + "%";
+  </script>
+
+</body>
+</html>
